@@ -8,6 +8,8 @@ export function DataRealityBadge() {
     { name: "NSIDC", ...reality.nsidc },
     { name: "BYU/NIC", ...reality.byu },
     { name: "ERA5", ...reality.era5 },
+    { name: "WILDLIFE", ...(reality.wildlife ?? { status: "FALLBACK" }) },
+    { name: "OCEAN/SALINITY", ...(reality.oceanSalinity ?? { status: "FALLBACK" }) },
   ];
 
   return (

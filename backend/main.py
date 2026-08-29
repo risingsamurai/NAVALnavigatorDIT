@@ -9,7 +9,7 @@ from data.era5_fetcher import run as fetch_era5
 from data.nsidc_fetcher import run as fetch_nsidc
 from db.models import iceberg_count, init_db, upsert_icebergs
 from db.redis_cache import set_json
-from routers import alerts, health, ice, icebergs, routing, telemetry
+from routers import alerts, health, ice, icebergs, ocean, routing, telemetry, wildlife
 
 scheduler = BackgroundScheduler()
 
@@ -26,6 +26,8 @@ def ingest_all() -> None:
             "byu": {"status": byu["status"], "count": byu["count"], "error": byu.get("error")},
             "nsidc": nsidc,
             "era5": era5,
+            "wildlife": {"status": "FALLBACK", "lastLive": None, "reason": "SCAR / SO-GLOBEC census baseline"},
+            "oceanSalinity": {"status": "FALLBACK", "lastLive": None, "reason": "Copernicus Marine / WOA23 assimilation"},
         },
     )
 
@@ -54,8 +56,10 @@ app.include_router(alerts.router, tags=["alerts"])
 app.include_router(health.router)
 app.include_router(ice.router, prefix="/api/ice", tags=["ice"])
 app.include_router(icebergs.router, prefix="/api/icebergs", tags=["icebergs"])
+app.include_router(ocean.router, prefix="/api/ocean", tags=["ocean"])
 app.include_router(routing.router, prefix="/api/route", tags=["routing"])
 app.include_router(telemetry.router, tags=["telemetry"])
+app.include_router(wildlife.router, prefix="/api/wildlife", tags=["wildlife"])
 
 
 @app.get("/")

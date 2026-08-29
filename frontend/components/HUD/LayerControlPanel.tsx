@@ -3,12 +3,13 @@
 import { usePolarisStore, type Layers } from "@/lib/store";
 
 const ITEMS: { key: keyof Layers; label: string }[] = [
-  { key: "seaIce", label: "Sea Ice Concentration" },
   { key: "icebergs", label: "Icebergs (Detection)" },
   { key: "predictions", label: "Iceberg Predictions" },
   { key: "riskZones", label: "Risk Zones" },
   { key: "route", label: "Recommended Route" },
   { key: "vessel", label: "Vessel" },
+  { key: "wildlife", label: "Wildlife Habitats" },
+  { key: "freshwaterPlume", label: "Freshwater / Currents" },
 ];
 
 export function LayerControlPanel() {
@@ -16,8 +17,8 @@ export function LayerControlPanel() {
   const toggle = usePolarisStore((s) => s.toggleLayer);
 
   return (
-    <section className="hud-panel p-3.5 w-64 bg-black/40 backdrop-blur-md border border-white/10 rounded-xl text-white shadow-xl">
-      <h2 className="hud-header mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
+    <section className="hud-panel p-3.5 w-64">
+      <h2 className="hud-header mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
         Layer Control
       </h2>
       <ul className="space-y-2.5">
@@ -28,7 +29,7 @@ export function LayerControlPanel() {
               key={item.key}
               className="flex items-center justify-between gap-3 text-xs"
             >
-              <span className="text-white/85 font-medium text-[11px]">
+              <span className="text-slate-900/85 font-medium text-[11px]">
                 {item.label}
               </span>
               <button

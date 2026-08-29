@@ -1,11 +1,19 @@
 import { create } from "zustand";
 import {
   ALL_ICEBERGS,
+  FALLBACK_COLONIES,
+  FALLBACK_FLOW_VECTORS,
+  FALLBACK_PLUMES,
   MOCK_ROUTES,
   MOCK_VESSEL,
+  generateFallbackFlowField,
+  type CurrentVector,
+  type FlowFieldData,
   type Iceberg,
+  type PlumeItem,
   type RouteOption,
   type VesselState,
+  type WildlifeColony,
 } from "./mockData";
 
 export type DataStatus = "LIVE" | "FALLBACK";
@@ -23,6 +31,8 @@ export interface Layers {
   riskZones: boolean;
   route: boolean;
   vessel: boolean;
+  wildlife: boolean;
+  freshwaterPlume: boolean;
 }
 
 export interface KeysDown {
@@ -40,6 +50,11 @@ interface PolarisState {
   vessel: VesselState;
   icebergs: Iceberg[];
   selectedIcebergId: string | null;
+  colonies: WildlifeColony[];
+  selectedColonyId: string | null;
+  plumes: PlumeItem[];
+  flowVectors: CurrentVector[];
+  flowField: FlowFieldData | null;
   routes: RouteOption[];
   lockedRouteId: RouteOption["id"];
   routeVersion: number;
@@ -54,9 +69,16 @@ interface PolarisState {
     nsidc: DataSourceReality;
     byu: DataSourceReality;
     era5: DataSourceReality;
+    wildlife: DataSourceReality;
+    oceanSalinity: DataSourceReality;
   };
   setVessel: (partial: Partial<VesselState>) => void;
   selectIceberg: (id: string | null) => void;
+  selectColony: (id: string | null) => void;
+  setColonies: (colonies: WildlifeColony[]) => void;
+  setPlumes: (plumes: PlumeItem[]) => void;
+  setFlowVectors: (vectors: CurrentVector[]) => void;
+  setFlowField: (field: FlowFieldData) => void;
   toggleLayer: (key: keyof Layers) => void;
   setKey: (key: keyof KeysDown, down: boolean) => void;
   setCameraOrbiting: (v: boolean) => void;
@@ -84,7 +106,7 @@ interface PolarisState {
   setSoundOn: (v: boolean) => void;
   pushAlert: (tier: string, message: string) => void;
   pushDetection: (d: PolarisState["detections"][number]) => void;
-  setDataReality: (dataReality: PolarisState["dataReality"]) => void;
+  setDataReality: (dataReality: Partial<PolarisState["dataReality"]>) => void;
 }
 
 const fallback = (reason: string): DataSourceReality => ({
@@ -97,6 +119,11 @@ export const usePolarisStore = create<PolarisState>((set, get) => ({
   vessel: { ...MOCK_VESSEL },
   icebergs: ALL_ICEBERGS,
   selectedIcebergId: null,
+  colonies: FALLBACK_COLONIES,
+  selectedColonyId: null,
+  plumes: FALLBACK_PLUMES,
+  flowVectors: FALLBACK_FLOW_VECTORS,
+  flowField: generateFallbackFlowField(3),
   routes: MOCK_ROUTES,
   lockedRouteId: "balanced",
   routeVersion: 0,
@@ -107,6 +134,8 @@ export const usePolarisStore = create<PolarisState>((set, get) => ({
     riskZones: true,
     route: true,
     vessel: true,
+    wildlife: true,
+    freshwaterPlume: true,
   },
   keys: {
     w: false,
@@ -127,10 +156,17 @@ export const usePolarisStore = create<PolarisState>((set, get) => ({
     nsidc: fallback("Phase 1 mock ice grid; NSIDC fetcher not wired"),
     byu: fallback("Phase 1 mock icebergs; BYU scrape is Phase 2"),
     era5: fallback("Phase 1 unused; no CDS key"),
+    wildlife: fallback("SCAR / SO-GLOBEC census baseline"),
+    oceanSalinity: fallback("Copernicus Marine / WOA23 assimilation"),
   },
   setVessel: (partial) =>
     set((s) => ({ vessel: { ...s.vessel, ...partial } })),
   selectIceberg: (id) => set({ selectedIcebergId: id }),
+  selectColony: (id) => set({ selectedColonyId: id }),
+  setColonies: (colonies) => set({ colonies }),
+  setPlumes: (plumes) => set({ plumes }),
+  setFlowVectors: (flowVectors) => set({ flowVectors }),
+  setFlowField: (flowField) => set({ flowField }),
   toggleLayer: (key) =>
     set((s) => ({ layers: { ...s.layers, [key]: !s.layers[key] } })),
   setKey: (key, down) => set((s) => ({ keys: { ...s.keys, [key]: down } })),
@@ -191,7 +227,8 @@ export const usePolarisStore = create<PolarisState>((set, get) => ({
     })),
   pushDetection: (d) =>
     set((s) => ({ detections: [...s.detections.slice(-30), d] })),
-  setDataReality: (dataReality) => set({ dataReality }),
+  setDataReality: (dataReality) =>
+    set((s) => ({ dataReality: { ...s.dataReality, ...dataReality } })),
 }));
 
 export const selectLockedRoute = (s: PolarisState) =>

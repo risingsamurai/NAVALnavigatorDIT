@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { latLonToScene } from "@/lib/geo";
 import { usePolarisStore } from "@/lib/store";
 import { DangerZones } from "./DangerZone";
+import { FreshwaterPlume } from "./FreshwaterPlume";
 import { IcebergField } from "./Iceberg";
 import { Ocean } from "./Ocean";
 import { RouteLine } from "./RouteLine";
@@ -130,6 +131,7 @@ export function SceneCanvas() {
       <hemisphereLight args={["#dbeafe", "#1e293b", 0.45]} />
       <ChaseCamera />
       <Ocean />
+      <FreshwaterPlume />
       <IceHeatPatch />
       <Vessel />
       <IcebergField />

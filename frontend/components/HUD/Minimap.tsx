@@ -28,12 +28,12 @@ export function Minimap() {
     .join(" ");
 
   return (
-    <section className="hud-panel p-2.5 w-[210px] bg-black/40 backdrop-blur-md border border-white/10 rounded-xl text-white shadow-xl">
+    <section className="hud-panel p-2.5 w-[210px]">
       <div className="flex items-center justify-between px-1 mb-1.5">
-        <h2 className="hud-header text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
+        <h2 className="hud-header text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
           Minimap
         </h2>
-        <span className="text-[9px] font-mono text-white/40 tabular-nums">
+        <span className="text-[9px] font-mono text-slate-900/40 tabular-nums">
           10 NM
         </span>
       </div>

@@ -128,7 +128,7 @@ export default function SimulationPage() {
             <IceLevelLegend />
             <ForecastSlider />
             <DataRealityBadge />
-            <Link href="/" className="hud-panel px-3 py-2 text-[10px] uppercase tracking-wide">
+            <Link href="/dashboard" className="hud-panel px-3 py-2 text-[10px] uppercase tracking-wide">
               Overview map
             </Link>
           </div>
