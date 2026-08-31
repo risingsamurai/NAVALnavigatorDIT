@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Compass, Shield, Ship, Anchor, Waves, Fish, Navigation } from "lucide-react";
 import AccordionGallery from "../components/AccordionGallery/AccordionGallery";
+import ParticleText from "../components/ParticleText/ParticleText";
 
 const galleryItems = [
   {
@@ -11,9 +12,9 @@ const galleryItems = [
     label: 'Antarctic Glacier',
     link: '#'
   },
-  { image: 'https://picsum.photos/id/1018/900/1200', label: 'Ridgeline', link: '#' },
+  { image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCNu_COXjRH4vIQep9JheE8DmDTwQLBrGQEsp0Jw0x8E9Y7_qJ2LGMGzBF&s=10', label: 'Icebreaker', link: '#' },
   {
-    image: 'https://www.sciencedaily.com/images/1920/antarctic-melting-glacier-calving-climate-change.webp',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw51DzRI-VtBq0_FGyKxYHCldFAOHECq_m_Dwi9OZg6RGr2MsGNUmcQM_Q&s=10',
     label: 'Antarctic Glacier',
     link: '#'
   },
@@ -136,9 +137,26 @@ export default function LandingPage() {
 
         {/* Hero Section */}
         <div className="text-center">
-          <h1 className="bg-gradient-to-br from-white via-neutral-200 to-neutral-500 bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl md:text-7xl">
-            POLARIS
-          </h1>
+          <div className="mx-auto" style={{ width: '100%', height: 220 }}>
+            <ParticleText
+              text="POLARIS"
+              particleSize={2.2}
+              density={4}
+              color="#f5f5f5"
+              highlightColor="#cfcfcf"
+              scatter={190}
+              gatherDuration={1600}
+              stagger={420}
+              pointerRepel={42}
+              repelRadius={120}
+              idleDrift={0.8}
+              trigger="mount"
+              fontSize="clamp(3.5rem, 13vw, 9rem)"
+              fontWeight={800}
+              fontFamily="inherit"
+              glow
+            />
+          </div>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-neutral-400 md:text-xl leading-relaxed">
             Polar Navigation & Environmental Intelligence Dashboard. 
             A comprehensive unified platform for navigating the world's most extreme oceanic conditions safely and sustainably.
